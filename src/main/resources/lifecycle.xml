@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- 1-usul: init-method / destroy-method -->
+    <bean id="databaseConnection" class="uz.pdp.DatabaseConnection"
+          init-method="open" destroy-method="close">
+        <property name="url" value="jdbc:postgresql://localhost:5432/xml_db"/>
+    </bean>
+</beans>

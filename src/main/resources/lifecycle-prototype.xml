@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Xuddi o'sha bean, lekin prototype: destroy-method chaqirilmaydi -->
+    <bean id="databaseConnection" class="uz.pdp.DatabaseConnection"
+          scope="prototype" init-method="open" destroy-method="close">
+        <property name="url" value="jdbc:postgresql://localhost:5432/prototype_db"/>
+    </bean>
+</beans>
