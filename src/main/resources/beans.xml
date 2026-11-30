@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- name va address library.properties dan ${...} orqali olinadi -->
+    <bean id="library" class="uz.pdp.model.Library">
+        <property name="name" value="${library.name}"/>
+        <property name="address" value="${library.address}"/>
+
+        <property name="genres">
+            <list>
+                <value>Badiiy</value>
+                <value>Ilmiy</value>
+                <value>Tarixiy</value>
+                <value>Badiiy</value> <!-- List takrorlanishga ruxsat beradi -->
+            </list>
+        </property>
+
+        <property name="languages">
+            <set>
+                <value>O'zbek</value>
+                <value>Rus</value>
+                <value>Ingliz</value>
+                <value>O'zbek</value> <!-- Set takrorni olib tashlaydi -->
+            </set>
+        </property>
+
+        <property name="shelves">
+            <map>
+                <entry key="A-1" value="120"/>
+                <entry key="B-2" value="85"/>
+                <entry key="C-3" value="240"/>
+            </map>
+        </property>
+    </bean>
+
+    <!-- c-namespace: konstruktor argumentlari -->
+    <bean id="librarian" class="uz.pdp.model.Librarian"
+          c:fullName="Sardor G'ofurov"
+          c:experience="5"/>
+
+    <!-- p-namespace: setter (property) lar -->
+    <bean id="reader" class="uz.pdp.model.Reader"
+          p:name="Ali Valiyev"
+          p:age="21"/>
+</beans>
